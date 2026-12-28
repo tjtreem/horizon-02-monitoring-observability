@@ -159,3 +159,19 @@ The following capabilities are deferred to future projects:
 - Host-level failure detection.
 - Automated remediation.
 - High-availability monitoring infrastructure.
+
+## Future Enhancements
+
+### Monitoring Network Security
+
+Evaluate and implement encrypted, authenticated communication
+between monitoring infrastructure and monitored services.
+
+- Transport Layer Security (TLS).
+- Mutual TLS (mTLS) for service identity verification.
+- Certificate issuance, rotation and revocation.
+- Service-specific authorization and network segmentation.
+
+The objective is to protect operational data in transit and
+prevent unauthorized access between services sharing network
+infrastructure.

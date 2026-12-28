@@ -60,7 +60,7 @@ physical host storage.
 - [x] cAdvisor
 - [x] Slack integration
 - [x] Docker network connectivity
-- [ ] Chirpy instrumentation
+- [x] Chirpy instrumentation
 
 ### Prometheus — Initial Feasibility
 
@@ -197,6 +197,27 @@ The temporary Grafana container was stopped and removed
 following successful verification.
 
 Result: Feasible.
+
+### Chirpy Instrumentation — Architectural Feasibility
+
+Reviewed the existing Chirpy application architecture and
+identified integration points for application monitoring.
+
+- Dedicated HTTP monitoring middleware can collect request
+  volume, latency and response status codes without modifying
+  individual handlers or existing middleware.
+- Direct access to the existing database connection pool can
+  provide connection statistics through Stats() and database
+  connectivity verification through PingContext().
+- A dedicated metrics endpoint can expose operational data
+  to Prometheus while restricting unauthorized access.
+
+No additional database connection pool is required.
+
+Implementation, access restrictions and runtime overhead
+remain subject to functional verification.
+
+Result: Architecturally feasible.
 
 ## 3. Functional Verification
 
