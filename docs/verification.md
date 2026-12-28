@@ -58,7 +58,7 @@ physical host storage.
 - [x] Grafana
 - [x] Blackbox Exporter
 - [x] cAdvisor
-- [ ] Slack integration
+- [x] Slack integration
 - [x] Docker network connectivity
 - [ ] Chirpy instrumentation
 
@@ -174,6 +174,29 @@ Per-container network metrics remain an outstanding limitation.
 Alternative approaches will be evaluated during implementation.
 
 Result: Provisionally feasible.
+
+### Slack Integration — Initial Feasibility
+
+- Workspace: Horizon Engineering
+- Application: Horizon Monitoring
+- Channel: #monitoring-alerts
+- Integration: Incoming webhook
+- Permission scope: incoming-webhook
+- Grafana version: 13.4.1
+
+Verified notification delivery from Grafana through Slack
+to a mobile device with push notifications enabled.
+
+The Slack application was configured with the minimum
+permission required to deliver channel notifications.
+
+The webhook URL is treated as a secret and excluded
+from version control.
+
+The temporary Grafana container was stopped and removed
+following successful verification.
+
+Result: Feasible.
 
 ## 3. Functional Verification
 
