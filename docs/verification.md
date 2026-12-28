@@ -57,7 +57,7 @@ physical host storage.
 - [x] Prometheus
 - [x] Grafana
 - [x] Blackbox Exporter
-- [ ] cAdvisor
+- [x] cAdvisor
 - [ ] Slack integration
 - [x] Docker network connectivity
 - [ ] Chirpy instrumentation
@@ -137,6 +137,43 @@ Verified container-name DNS resolution and communication
 through the dedicated monitoring network.
 
 Result: Feasible.
+
+### cAdvisor — Initial Feasibility
+
+Image: ghcr.io/google/cadvisor:0.55.1
+
+Verified container resource monitoring using a restricted
+security configuration.
+
+Security configuration:
+
+- No privileged mode.
+- No Docker socket access.
+- All additional Linux capabilities dropped.
+- Read-only /sys bind mount.
+- No-new-privileges enabled.
+- Host cgroup namespace.
+
+| Measurement | Result |
+|---|---|
+| Container CPU utilization | Verified |
+| Container memory utilization | Verified |
+| Container block I/O | Verified |
+| Per-container network traffic | Unavailable in tested configuration |
+
+Resource consumption:
+
+- CPU utilization: 1.29%
+- Memory consumption: 45.58 MiB
+- Memory utilization: 1.61%
+
+Container identification is available through cgroup IDs.
+Human-readable container names were not observed.
+
+Per-container network metrics remain an outstanding limitation.
+Alternative approaches will be evaluated during implementation.
+
+Result: Provisionally feasible.
 
 ## 3. Functional Verification
 
