@@ -56,10 +56,10 @@ physical host storage.
 
 - [x] Prometheus
 - [x] Grafana
-- [ ] Blackbox Exporter
+- [x] Blackbox Exporter
 - [ ] cAdvisor
 - [ ] Slack integration
-- [ ] Docker network connectivity
+- [x] Docker network connectivity
 - [ ] Chirpy instrumentation
 
 ### Prometheus — Initial Feasibility
@@ -96,6 +96,47 @@ Both technologies passed initial feasibility checks.
 Combined resource consumption, sustained memory pressure and
 performance under representative workloads remain subject to
 implementation testing.
+
+### Blackbox Exporter — Initial Feasibility
+
+Image: prom/blackbox-exporter:latest
+
+Verified external HTTP and TCP monitoring through manually
+initiated probes.
+
+| Target | Module | Duration | HTTP Status | Success |
+|---|---|---:|---:|---:|
+| Chirpy | http_2xx | 315.01 ms | 200 | 1 |
+| PostgreSQL | tcp_connect | 34.75 ms | N/A | 1 |
+
+PostgreSQL TCP connectivity confirms network reachability.
+Database functionality will be verified separately through
+application readiness checks.
+
+#### Resource Consumption
+
+- CPU utilization: 0.00%
+- Memory consumption: 7.836 MiB
+- Memory utilization: 0.28%
+
+Measurements represent a point-in-time snapshot following
+approximately 36 hours of container uptime.
+
+Result: Provisionally feasible.
+
+### Docker Network Connectivity
+
+Created a dedicated user-defined bridge network named
+horizon-monitoring.
+
+Connected Blackbox Exporter, Chirpy and PostgreSQL without
+restarting existing containers or removing their original
+network memberships.
+
+Verified container-name DNS resolution and communication
+through the dedicated monitoring network.
+
+Result: Feasible.
 
 ## 3. Functional Verification
 
